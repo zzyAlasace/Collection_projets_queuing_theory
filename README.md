@@ -1,51 +1,102 @@
-# Collection_projets_queuing_theory
+# Course portfolio — queueing theory & related models
 
-Dépôt unique pour le portfolio : **trois parties** regroupées afin de fournir un seul lien au correcteur.
+This repository bundles **three assignments** into one submission. Each part has its own folder, code, data, figures, and a written report (**Markdown + PDF**).
 
-**URL GitHub attendue :** [https://github.com/zzyAlasace/Collection_projets_queuing_theory](https://github.com/zzyAlasace/Collection_projets_queuing_theory)
+| Part | Folder | Report (read the PDF for grading) |
+|------|--------|-------------------------------------|
+| 1 | [`poisson-gaussian-wasserstein/`](poisson-gaussian-wasserstein/) | `report/poisson_w1_final_report.pdf` |
+| 2 | [`Pagerank-hw/`](Pagerank-hw/) | `report/pagerank_report.pdf` |
+| 3 | [`gaussian-regression-4.2/`](gaussian-regression-4.2/) | `report/gp_regression_final_report.pdf` |
 
-## Contenu
+All reports begin with the same **Author** and **Student ID** block. Third-party sources are credited in [`ATTRIBUTION.md`](ATTRIBUTION.md).
 
-| Partie | Dossier | Rapport (Markdown + **PDF obligatoire**) |
-|--------|---------|------------------------------------------|
-| 1 | [`poisson-gaussian-wasserstein/`](poisson-gaussian-wasserstein/) | `report/poisson_w1_final_report.md` + `poisson_w1_final_report.pdf` |
-| 2 | [`Pagerank-hw/`](Pagerank-hw/) | `report/pagerank_report.markdown` + `report/pagerank_report.pdf` |
-| 3 | [`gaussian-regression-4.2/`](gaussian-regression-4.2/) | `report/gp_regression_final_report.md` + `gp_regression_final_report.pdf` |
+---
 
-Les rapports incluent en tête le bloc **Author / Student ID** (même forme que le rapport PageRank).
+## Prerequisites
 
-## Générer les PDF (requis après modification du `.md`)
+- **Python 3.10+** with `numpy`, `pandas`, `scipy`, `matplotlib`.  
+- **Part 1 (figures script only):** `plotly` and `kaleido` if you want to regenerate PNGs from `poisson_w1_make_figures.py` (pre-built figures are already in `figures/`).  
+- **Part 2:** only standard scientific stack; `pagerank.py` writes CSV/PNG under `results/`.  
+- **Part 3:** same stack as Part 2.
 
-Prérequis : `pandoc`, `xelatex`, police **Noto Serif CJK** (pour les noms en chinois).
+Install example:
 
 ```bash
-cd Collection_projets_queuing_theory
-chmod +x scripts/build_pdfs.sh
+pip install numpy pandas scipy matplotlib
+# optional, for Poisson figure regeneration:
+pip install plotly kaleido
+```
+
+---
+
+## Part 1 — Poisson vs Gaussian (1-Wasserstein)
+
+**Question:** When is $\mathcal N(\lambda,\lambda)$ a good approximation to $\mathrm{Poisson}(\lambda)$?
+
+```bash
+cd poisson-gaussian-wasserstein/code
+python3 poisson_w1_final.py
+```
+
+**Outputs:** the script writes CSV files into the **current working directory** (`code/`): `poisson_w1_metrics.csv`, `poisson_w1_thresholds.csv`, `poisson_w1_selected.csv`, plus optional `lln_path.csv` / `clt_zscores.csv`. The repository already includes copies under `data/` matching the last committed run.
+
+Optional figures (requires Plotly):
+
+```bash
+python3 poisson_w1_make_figures.py
+```
+
+**Included artifacts:** metrics CSVs, PNGs under `figures/`, report under `report/`.
+
+---
+
+## Part 2 — PageRank (Markov chain)
+
+**Question:** Compare power iteration vs random-walk simulation for PageRank on a random graph.
+
+```bash
+cd Pagerank-hw
+python3 pagerank.py
+```
+
+**Outputs:** CSV and PNG files under `results/` (convergence, distances, top nodes). The committed `results/` already match a full run; re-running overwrites them with a new random graph unless you fix the random seed in code.
+
+**Report:** `report/pagerank_report.markdown` (source) and `report/pagerank_report.pdf` (submission).
+
+---
+
+## Part 3 — Task 4.2: Bayesian linear regression (GPML §2.1.1)
+
+**Goal:** Gaussian linear model on the **Airfoil Self-Noise** dataset (noise level vs wing / flow descriptors), following Rasmussen & Williams, *Gaussian Processes for Machine Learning*, **§2.1.1**.
+
+```bash
+cd gaussian-regression-4.2/code
+python3 blm_section211_airfoil.py
+python3 blm_section211_make_figures.py
+```
+
+**Outputs:**  
+- `../data/blm_airfoil_metrics.csv`, `blm_airfoil_posterior_weights.csv`, `blm_airfoil_test_predictions.csv`, `blm_airfoil_standardize.npz`  
+- `../figures/blm_airfoil_y_vs_fhat.png`, `blm_airfoil_residuals.png`
+
+**Data file:** `gaussian-regression-4.2/data/airfoil_self_noise.dat` (UCI [Airfoil Self-Noise](https://archive.ics.uci.edu/ml/datasets/Airfoil+Self-Noise)).
+
+---
+
+## Regenerating PDF reports (optional)
+
+If you edit a `.md` report and need new PDFs (requires **pandoc**, **XeLaTeX**, and a CJK font such as **Noto Serif CJK**):
+
+```bash
+# Ubuntu/Debian example
+sudo apt-get install -y pandoc texlive-xetex texlive-lang-chinese fonts-noto-cjk
+
+cd Collection_projets_queuing_theory   # repository root
 ./scripts/build_pdfs.sh
 ```
 
-## Reproductibilité rapide
+---
 
-**Poisson / Wasserstein** — `poisson-gaussian-wasserstein/code/`  
-**PageRank** — `Pagerank-hw/pagerank.py` et dossier `results/`  
-**Régression gaussienne (4.2)** — `gaussian-regression-4.2/code/`
+## Maintainer note: updating GitHub
 
-Détails dans le `README.md` de chaque sous-dossier.
-
-## Pousser vers GitHub
-
-Créer le dépôt vide `Collection_projets_queuing_theory` sous le compte **zzyAlasace**, puis :
-
-```bash
-cd Collection_projets_queuing_theory
-git init
-git branch -M main
-git add -A
-git commit -m "Collection: Poisson-Wasserstein, PageRank, régression gaussienne (4.2)"
-git remote add origin https://github.com/zzyAlasace/Collection_projets_queuing_theory.git
-git push -u origin main
-```
-
-(Utiliser un **Personal Access Token** ou **SSH**, pas le mot de passe du compte.)
-
-Voir aussi [`ATTRIBUTION.md`](ATTRIBUTION.md).
+See [`docs/maintainer_git.md`](docs/maintainer_git.md) for `git commit` / `git push` (not needed for reading or reproducing the science).
