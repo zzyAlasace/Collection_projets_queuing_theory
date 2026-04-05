@@ -1,0 +1,2 @@
+sigma_n,sigma_p_prior_weights,log_marginal_likelihood_train,optimizer_success,rmse_train,rmse_test,n_train,n_test
+4.805537207888123,50.948947276515746,-3627.1930514652713,True,4.793510050832145,4.841672249639039,1202,301
